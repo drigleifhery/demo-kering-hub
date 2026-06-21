@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开云 · 资料索引与整理手记</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Noto Serif SC', 'Times New Roman', serif;
+            background: linear-gradient(145deg, #f9e7d9 0%, #f3d6c0 50%, #ecccb3 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.2rem;
+            line-height: 1.7;
+            color: #3a2c24;
+        }
+
+        .page-wrap {
+            max-width: 960px;
+            width: 100%;
+            background: rgba(255, 250, 244, 0.85);
+            backdrop-filter: blur(3px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 20px 40px -12px rgba(90, 60, 40, 0.3);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        /* hero 横幅 —— 杂志风格大标题区 */
+        .hero {
+            padding: 5rem 2.5rem 3.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #dbb99a 0%, #c8a17e 100%);
+            color: #2b1d14;
+            border-bottom: 3px solid #b38b6a;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            word-break: break-word;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            margin-bottom: 1rem;
+        }
+
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #4f3626;
+            background: rgba(255,245,235,0.5);
+            display: inline-block;
+            padding: 0.4rem 2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(1px);
+            letter-spacing: 0.04em;
+        }
+
+        /* 内容卡片 */
+        .content-card {
+            padding: 2.5rem 2.8rem;
+            background: #fffcf9;
+            border-radius: 28px;
+            margin: 2rem 2.2rem;
+            box-shadow: 0 4px 12px rgba(110, 70, 45, 0.08);
+            transition: box-shadow 0.2s;
+        }
+
+        .content-card:first-of-type {
+            margin-top: 2.8rem;
+        }
+
+        .content-card:last-of-type {
+            margin-bottom: 2.8rem;
+        }
+
+        .content-card h2 {
+            font-size: 1.8rem;
+            font-weight: 400;
+            border-left: 6px solid #c69c7a;
+            padding-left: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: #3f2d1f;
+            letter-spacing: 0.02em;
+        }
+
+        .content-card p {
+            margin-bottom: 1.1rem;
+            color: #4c3828;
+        }
+
+        .content-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .inset-note {
+            background: #f4e8de;
+            padding: 1rem 1.6rem;
+            border-radius: 24px;
+            font-size: 0.95rem;
+            margin: 1.4rem 0 0.8rem;
+            color: #4d3422;
+        }
+
+        .inset-note strong {
+            color: #7b5a3c;
+        }
+
+        /* 链接风格 —— 圆角按钮感 */
+        a.btn-link {
+            display: inline-block;
+            background: #dbb595;
+            color: #2b1d12;
+            text-decoration: none;
+            padding: 0.25rem 1.2rem 0.3rem;
+            border-radius: 40px;
+            font-weight: 400;
+            font-size: 1rem;
+            border: 1px solid #ba9574;
+            transition: background 0.2s, transform 0.1s;
+            letter-spacing: 0.02em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        a.btn-link:hover {
+            background: #c9a07d;
+            transform: scale(1.02);
+            border-color: #a37b5b;
+        }
+
+        /* 句子中的自然链接（同样圆角按钮风格） */
+        a.inline-btn {
+            background: #e6cfba;
+            color: #2f1f13;
+            text-decoration: none;
+            padding: 0.1rem 0.9rem 0.15rem;
+            border-radius: 30px;
+            border: 1px solid #c6a887;
+            transition: background 0.15s;
+            white-space: nowrap;
+            font-weight: 400;
+        }
+
+        a.inline-btn:hover {
+            background: #d6b698;
+        }
+
+        /* 页尾区域 */
+        .footer-area {
+            background: #e8d6c4;
+            padding: 1.8rem 2.5rem;
+            text-align: center;
+            border-top: 2px solid #caaf95;
+            color: #3d2c1d;
+            font-size: 0.95rem;
+        }
+
+        .footer-area a {
+            color: #4d3320;
+            text-decoration: underline wavy #b68b6a 1px;
+            text-underline-offset: 4px;
+        }
+
+        .footer-area a:hover {
+            background: #d6bca6;
+            text-decoration: none;
+            border-radius: 12px;
+            padding: 0 0.3rem;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 700px) {
+            .hero {
+                padding: 3rem 1.5rem 2.5rem;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .content-card {
+                padding: 1.8rem 1.5rem;
+                margin: 1.2rem 1rem;
+            }
+            .content-card h2 {
+                font-size: 1.5rem;
+            }
+            .page-wrap {
+                border-radius: 28px;
+            }
+            .footer-area {
+                padding: 1.4rem 1.2rem;
+            }
+            a.inline-btn {
+                white-space: normal;
+                padding: 0.1rem 0.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem 0.6rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .content-card {
+                margin: 0.8rem 0.6rem;
+                padding: 1.2rem 1rem;
+            }
+        }
+
+        /* FAQ 摘要小样式 */
+        .faq-summary {
+            margin-top: 1rem;
+            border-top: 1px dashed #dcc1ad;
+            padding-top: 1rem;
+        }
+        .faq-summary details {
+            margin-bottom: 0.5rem;
+        }
+        .faq-summary summary {
+            cursor: pointer;
+            font-weight: 500;
+            color: #5c3f2a;
+            padding: 0.3rem 0;
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+        .faq-summary summary::before {
+            content: "▸";
+            margin-right: 0.6rem;
+            color: #a57c5d;
+            transition: transform 0.2s;
+        }
+        .faq-summary details[open] summary::before {
+            transform: rotate(90deg);
+        }
+        .faq-summary .answer {
+            padding: 0.3rem 1.4rem 0.8rem;
+            color: #4d3625;
+            font-size: 0.95rem;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #e1cfbc;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+    <!-- 杂志横幅 -->
+    <div class="hero">
+        <h1>开云 · 索引手帐</h1>
+        <div class="sub">从资料整理 到信息脉络</div>
+    </div>
+
+    <!-- 第一段：背景说明 -->
+    <div class="content-card">
+        <h2>一册纸本式的数字站</h2>
+        <p>这个页面更像是一本摊开的笔记本——记录着与 <a href="https://demo-kering.com" class="inline-btn">开云</a> 相关的信息碎片、归档思路以及日常索引方式。没有繁复的仪表板，只有内容本身的呼吸感。</p>
+        <p>最初只是想把散落在各处关于平台结构、内容分类的笔记聚合到一起。后来发现，当资料被重新编排、加上手写感的批注，反而比冷冰冰的表格更容易被记住。于是就有了现在这个角落。</p>
+        <div class="inset-note">
+            <strong>整理原则：</strong> 每一条记录都尽量保留日期与来源语境，不求全，但求可追溯。
+        </div>
+    </div>
+
+    <!-- 第二段：自然介绍 + 特点 -->
+    <div class="content-card">
+        <h2>信息索引的日常场景</h2>
+        <p>日常工作中，常常需要快速定位某个模块或历史版本的说明。比起反复翻阅原始文档，我更习惯把它们拆成短条目，再按照主题重组。比如把关于界面更新的零散记录、术语变迁、以及和同事讨论时产生的注解放在同一个卡片下。</p>
+        <p>这种整理方式很像在杂志边角贴便签——<strong>不追求绝对的体系</strong>，但每个片段都有它出现的位置。而 <a href="https://demo-kering.com" class="inline-btn">开云</a> 这个站点，恰好成为承载这些片段的安静容器。</p>
+        <p style="margin-top: 1.2rem;">偶尔翻看自己整理的条目，会发现一些当初没注意到的关联：某个功能说明和另一条使用提示之间，其实隔着一层设计意图。这种后知后觉的连线，大概就是整理带来的额外馈赠。</p>
+    </div>
+
+    <!-- 第三段：特点 + 少量FAQ摘要 -->
+    <div class="content-card">
+        <h2>归档之外，一点FAQ摘要</h2>
+        <p>在整理过程中，有些问题反复出现。与其每次重新回答，不如摘录成简短问答，附在相关条目旁边。下面是从笔记里捞出两条比较有代表性的：</p>
+        <div class="faq-summary">
+            <details>
+                <summary>这个资料站会频繁更新吗？</summary>
+                <div class="answer">不一定按照固定周期。大多数时候是有新的整理心得，或者发现了之前的记录需要修正，才会补充内容。比起更新频率，更在意每一条信息是否准确、是否带着当时的思考痕迹。</div>
+            </details>
+            <details>
+                <summary>索引是否覆盖了所有功能区域？</summary>
+                <div class="answer">目前主要聚焦在内容结构与常用模块的笔记上，像是一些边缘配置或者非常早期的版本说明，还没有完整收录。不过每个条目标注了上下文，方便判断是否还需要进一步深挖。</div>
+            </details>
+        </div>
+        <hr>
+        <p style="font-size: 0.95rem; color: #5c4532;">如果你也在整理类似的信息碎片，或许可以在这里找到一些编排上的参考。当然，更欢迎只是随便逛逛。</p>
+    </div>
+
+    <!-- 页尾访问提示 -->
+    <div class="footer-area">
+        <p style="margin-bottom: 0.4rem;">✎ 本站内容均为个人整理笔记 · 仅作为索引参考</p>
+        <p>回到资料主站：<a href="https://demo-kering.com">开云</a>  ·  记录时间：2025年春</p>
+    </div>
+</div>
+
+</body>
+</html>
