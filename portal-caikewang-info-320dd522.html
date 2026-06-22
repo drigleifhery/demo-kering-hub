@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩客网官网 · 简明指南与访问说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f4f6fa;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.65;
+            color: #1e2a3e;
+        }
+
+        a {
+            color: #2266cc;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.2s, color 0.15s;
+        }
+
+        a:hover {
+            border-bottom: 1px solid #2266cc;
+            color: #153d7a;
+        }
+
+        /* ---------- 深色头图 ---------- */
+        .hero {
+            background: linear-gradient(135deg, #101827 0%, #1c2b41 60%, #0e1a2b 100%);
+            padding: 60px 24px 48px;
+            text-align: center;
+            color: #eef3fc;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+            color: #bcccdf;
+            line-height: 1.7;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            margin-top: 22px;
+            background: #2d4b6e;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            color: #d5e2f2;
+            border: 1px solid #3e5c7e;
+        }
+
+        /* ---------- 导航条 ---------- */
+        .top-nav {
+            background: #ffffff;
+            border-bottom: 1px solid #dfe5ef;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px 32px;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+        }
+
+        .top-nav span {
+            color: #1e2a3e;
+            font-weight: 450;
+        }
+
+        .top-nav a {
+            color: #2266cc;
+            border-bottom: none;
+            font-weight: 500;
+        }
+
+        .top-nav a:hover {
+            border-bottom: 1px solid #2266cc;
+        }
+
+        .nav-sep {
+            color: #b3c1d4;
+            font-size: 0.8rem;
+        }
+
+        /* ---------- 正文容器 ---------- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 44px 24px 56px;
+        }
+
+        /* ---------- 概述区域 ---------- */
+        .intro-block {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 32px 32px 28px;
+            box-shadow: 0 4px 16px rgba(0, 20, 40, 0.04);
+            margin-bottom: 40px;
+        }
+
+        .intro-block h2 {
+            font-size: 1.6rem;
+            font-weight: 450;
+            margin-bottom: 16px;
+            color: #0a1a2e;
+        }
+
+        .intro-block p {
+            margin-bottom: 14px;
+        }
+
+        .intro-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-block strong {
+            color: #0e2b4f;
+        }
+
+        /* ---------- 三个场景卡片 ---------- */
+        .scenarios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 28px 24px 26px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+            border: 1px solid #e9edf5;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(30, 50, 80, 0.06);
+        }
+
+        .card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #0a1a2e;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #2e3c51;
+        }
+
+        /* ---------- 常见说明/FAQ摘要 ---------- */
+        .faq-summary {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 28px 32px 24px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+            border: 1px solid #e9edf5;
+            margin-bottom: 36px;
+        }
+
+        .faq-summary h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 18px;
+            color: #0a1a2e;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+        }
+
+        .faq-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-item .q {
+            font-weight: 550;
+            color: #16325b;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .faq-item .a {
+            font-size: 0.95rem;
+            color: #2e3c51;
+            padding-left: 4px;
+        }
+
+        .faq-item .a code {
+            background: #f0f3fa;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.9em;
+            color: #1a3a5e;
+        }
+
+        /* ---------- 访问提醒 ---------- */
+        .reminder-box {
+            background: #eef3fa;
+            border-left: 4px solid #2266cc;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 36px 0 20px;
+        }
+
+        .reminder-box p {
+            margin-bottom: 6px;
+        }
+
+        .reminder-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ---------- 页脚 ---------- */
+        .footer {
+            text-align: center;
+            padding: 28px 24px 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 16px;
+        }
+
+        .footer a {
+            color: #2266cc;
+        }
+
+        /* ---------- 响应式细节 ---------- */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 44px 20px 36px;
+            }
+            .intro-block {
+                padding: 24px 18px;
+            }
+            .card {
+                padding: 22px 18px;
+            }
+            .faq-summary {
+                padding: 22px 18px;
+            }
+            .top-nav {
+                gap: 10px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部导航 -->
+    <nav class="top-nav">
+        <span>彩客网官网 · 简明导览</span>
+        <span class="nav-sep">|</span>
+        <a href="#guide">使用指引</a>
+        <span class="nav-sep">·</span>
+        <a href="#scenarios">应用场景</a>
+        <span class="nav-sep">·</span>
+        <a href="#faq">常见说明</a>
+    </nav>
+
+    <!-- 深色头图 -->
+    <header class="hero">
+        <h1>彩客网官网 · 访问指南</h1>
+        <p>面向新用户与经常访问者的一份简明参考，涵盖基本介绍、典型使用场景以及访问时值得留意的细节。</p>
+        <span class="badge">信息页 · 非官方运营</span>
+    </header>
+
+    <!-- 正文区域 -->
+    <main class="container">
+
+        <!-- 核心介绍 -->
+        <section class="intro-block" id="guide">
+            <h2>关于彩客网官网</h2>
+            <p>
+                <strong>彩客网</strong>是一个专注于提供多样化信息浏览与查询服务的平台，
+                用户可以通过其官方网站获取各类公开数据与行业资讯。
+                无论是初访者还是经常使用的访客，都可以在 <a href="https://portal-caikewang.com">彩客网官网</a>
+                找到自己所关注的版块内容。
+            </p>
+            <p>
+                本页面从简明指南与访问提醒的角度出发，帮助你快速熟悉平台的基本结构，
+                并了解在使用过程中可能遇到的一些常见问题。以下内容基于公开资料整理，
+                具体功能以官网实际展示为准。
+            </p>
+        </section>
+
+        <!-- 三个场景模块 -->
+        <section class="scenarios" id="scenarios">
+            <div class="card">
+                <span class="icon">🔍</span>
+                <h3>信息查询场景</h3>
+                <p>通过分类导航或搜索入口查找感兴趣的内容。建议提前了解平台的信息分类逻辑，
+                可更高效定位到目标页面。许多常用模块在首页设有直接入口。</p>
+            </div>
+            <div class="card">
+                <span class="icon">📋</span>
+                <h3>数据参考场景</h3>
+                <p>部分板块提供经过整理的数据列表或统计摘要。使用时注意数据更新频率，
+                并对比多个来源交叉验证。彩客网官网本身不保证第三方数据的绝对准确性。</p>
+            </div>
+            <div class="card">
+                <span class="icon">⚙️</span>
+                <h3>常规浏览场景</h3>
+                <p>日常浏览时建议保持浏览器版本更新，并留意网站公告区域的提示文字。
+                如遇到页面加载异常，可先检查网络环境或稍后重试，部分内容可能因维护临时调整。</p>
+            </div>
+        </section>
+
+        <!-- 常见说明（FAQ 摘要） -->
+        <section class="faq-summary" id="faq">
+            <h3>常见说明 · 访问前可了解</h3>
+
+            <div class="faq-item">
+                <span class="q">▸ 是否需要注册才能浏览？</span>
+                <div class="a">大部分内容对访客开放，无需注册即可浏览首页与公开频道。
+                部分深度版块或个性化功能可能需要账号登录，具体以官网页面提示为准。</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="q">▸ 移动端访问体验如何？</span>
+                <div class="a">彩客网官网页面适配主流移动设备，使用手机浏览器可直接访问。
+                推荐使用系统自带浏览器或常用第三方浏览器，并开启桌面版站点选项以获得更完整的版面布局。</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="q">▸ 页面内容多久更新一次？</span>
+                <div class="a">公开信息版块的更新节奏不尽相同，通常由平台根据数据源与运营安排决定。
+                建议以官网显示的最新时间为准。若有特定模块的疑问，可留意页脚或联系渠道说明。</div>
+            </div>
+
+            <div class="faq-item">
+                <span class="q">▸ 链接失效或页面打不开怎么办？</span>
+                <div class="a">首先确认网络连通性，其次检查输入的网址是否为 <code>https://portal-caikewang.com</code>。
+                如果确认无误仍无法访问，可能是临时维护或区域性网络问题，可过段时间再试。</div>
+            </div>
+        </section>
+
+        <!-- 访问提醒 -->
+        <div class="reminder-box">
+            <p><strong>📌 访问提醒</strong></p>
+            <p>· 认准官方域名 <code>portal-caikewang.com</code>，避免通过非正规链接进入。</p>
+            <p>· 平台不会主动要求用户提供敏感隐私信息，请保护个人账户安全。</p>
+            <p>· 如发现页面显示异常，优先检查浏览器缓存与插件设置。</p>
+        </div>
+
+        <!-- 再次自然嵌入链接（句子内） -->
+        <p style="margin-top: 20px; font-size: 0.98rem; color: #2e3c51;">
+            以上内容仅为使用参考，更全面、准确的信息请直接浏览
+            <a href="https://portal-caikewang.com">彩客网官网</a>。
+            根据自身需求探索各个版块，能够获得更具体的体验。
+        </p>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>本页面为独立介绍页 · 与彩客网官网无直接关联 · 仅供信息参考</p>
+        <p style="margin-top: 6px;">
+            <a href="https://portal-caikewang.com">彩客网官网</a> — 公开域名
+        </p>
+    </footer>
+
+</body>
+</html>
